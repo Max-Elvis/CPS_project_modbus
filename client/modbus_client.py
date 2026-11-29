@@ -1,5 +1,6 @@
 """
 Basic Modbus TCP client 
+
 Polls the field device in a constant loop
 """
 import time
@@ -8,18 +9,22 @@ from pymodbus.client import ModbusTcpClient
 SERVER_HOST = "modbus-server"
 SERVER_PORT = 502
 
+START_ADDRESS = 0
+REGISTER_COUNT = 10
+POLL_INTERVAL = 5  # seconds
+
 def main():
     client = ModbusTcpClient(SERVER_HOST, port=SERVER_PORT)
     while True:
         if client.connect():
-            rr = client.read_holding_registers(0, 10)
+            rr = client.read_holding_registers(START_ADDRESS, REGISTER_COUNT)
             if not rr.isError():
                 print(f"Holding registers: {rr.registers}")
             else:
                 print(f"Read error: {rr}")
         else:
             print("Connection failed, retrying...")
-        time.sleep(5)
+        time.sleep(POLL_INTERVAL)
 
 if __name__ == "__main__":
     main()
