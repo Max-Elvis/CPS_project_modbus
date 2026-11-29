@@ -1,5 +1,7 @@
 # CPS Project - Attacks on Modbus
 
+This projects simulates a MODBUS TCP environment using several Docker containers. Client, field device and attacker are connected using a bridge network, resembling a realistic switched network. The client requests the contents of the holding registers every 5 seconds, while the attacker has different python scripts to perform various attacks.
+
 ## Setup
 
 - *server/* contains the Dockerfile and python script for the field device

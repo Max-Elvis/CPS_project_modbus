@@ -4,6 +4,7 @@ Basic Modbus TCP client
 Polls the field device in a constant loop
 """
 import time
+from datetime import datetime
 from pymodbus.client import ModbusTcpClient
 
 SERVER_HOST = "modbus-server"
@@ -18,10 +19,11 @@ def main():
     while True:
         if client.connect():
             rr = client.read_holding_registers(START_ADDRESS, REGISTER_COUNT)
+            timestamp = datetime.now().isoformat(timespec="seconds")
             if not rr.isError():
-                print(f"Holding registers: {rr.registers}")
+                print(f"[{timestamp}] Holding registers: {rr.registers}")
             else:
-                print(f"Read error: {rr}")
+                print(f"[{timestamp}] Read error: {rr}")
         else:
             print("Connection failed, retrying...")
         time.sleep(POLL_INTERVAL)
