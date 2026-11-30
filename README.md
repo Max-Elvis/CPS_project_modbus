@@ -15,3 +15,9 @@ This projects simulates a MODBUS TCP environment using several Docker containers
 docker-compose up -d --build
 docker exec -it attacker bash
 ```
+
+The output of the client container can be viewed using 
+
+```bash
+docker logs modbus-master -f
+```
