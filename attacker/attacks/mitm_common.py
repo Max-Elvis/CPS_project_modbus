@@ -1,3 +1,7 @@
+"""
+Common functions for all MITM attacks, including ARP poisoning and Modbus/TCP decoding.
+"""
+
 import threading
 import time
 
